@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sequence</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+}
+
+/* 共通レイヤー */
+.media {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+/* 初期表示 */
+.show {
+  opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ①スタート画像 -->
+<img id="i1" class="media show" src="https://i.imgur.com/black.png">
+
+<!-- ②中間画像（必要なら差し替え） -->
+<img id="i2" class="media" src="https://i.imgur.com/black.png">
+
+<!-- ③締め画像 -->
+<img id="i3" class="media" src="https://i.imgur.com/black.png">
+
+<!-- ④YouTube動画 -->
+<iframe
+id="v"
+class="media"
+src="https://www.youtube.com/embed/bYB99RIsy-I?autoplay=1&mute=1&controls=0&start=2"
+frameborder="0"
+allow="autoplay; encrypted-media"
+allowfullscreen>
+</iframe>
+
+<script>
+const i1 = document.getElementById("i1");
+const i2 = document.getElementById("i2");
+const i3 = document.getElementById("i3");
+const v  = document.getElementById("v");
+
+// 1 → 2
+setTimeout(() => {
+  i1.classList.remove("show");
+  i2.classList.add("show");
+}, 2500);
+
+// 2 → YouTube
+setTimeout(() => {
+  i2.classList.remove("show");
+  v.classList.add("show");
+}, 3500);
+
+// YouTube → 3
+setTimeout(() => {
+  v.classList.remove("show");
+  i3.classList.add("show");
+}, 6500);
+
+</script>
+
+</body>
+</html>
